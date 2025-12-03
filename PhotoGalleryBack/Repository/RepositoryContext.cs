@@ -1,0 +1,24 @@
+﻿using Entities.Models;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+using Repository.Configuration;
+
+namespace Repository
+{
+	public class RepositoryContext : IdentityDbContext<User>
+	{
+		public RepositoryContext(DbContextOptions options) : base(options)
+		{
+		}
+
+		protected override void OnModelCreating(ModelBuilder builder)
+		{
+			base.OnModelCreating(builder);
+
+			builder.ApplyConfiguration(new RoleConfiguration());
+		}
+
+		public DbSet<Album> Albums { get; set; }
+		public DbSet<Image> Images { get; set; }
+	}
+}
